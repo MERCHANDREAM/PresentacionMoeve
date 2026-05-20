@@ -408,7 +408,15 @@
         /* Ocultar card-number en pantallas laptop donde corta el h3 */
         @media (min-width: 1000px) and (max-width: 1400px) {
             .card-number {
-                display: none;
+                font-size: 2rem !important;
+            }
+            
+            /* Reducir aún más los números 02 y 03 */
+            .bento-card:nth-child(2) .card-number,
+            .bento-card:nth-child(3) .card-number {
+                font-size: 1.5rem !important;
+                top: 10px;
+                right: 15px;
             }
         }
 
