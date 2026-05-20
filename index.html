@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
     <meta name="description" content="Colaboración estratégica MOEVE × MERCHANDREAM - Soluciones B2B de Merchandising">
     <meta name="theme-color" content="#030303">
     <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
@@ -21,9 +21,9 @@
         :root {
             --bg: #050505;
             --text: #F4F4F4;
-            --accent: #CCFF00;
-            /* Verde/Amarillo Neón disruptivo */
-            --accent-dark: #99CC00;
+            --accent: #0066CC;
+            /* Azul Corporativo MOEVE */
+            --accent-dark: #0052A3;
             --font-head: 'Clash Display', sans-serif;
             --font-body: 'Satoshi', sans-serif;
         }
@@ -89,7 +89,7 @@
         .glow-1 {
             width: 500px;
             height: 500px;
-            background: rgba(204, 255, 0, 0.4);
+            background: rgba(0, 102, 204, 0.4);
             top: -200px;
             left: -200px;
         }
@@ -247,7 +247,7 @@
 
         .bento-card:hover {
             border-color: var(--accent);
-            background: rgba(204, 255, 0, 0.05);
+            background: rgba(0, 102, 204, 0.05);
         }
 
         .bento-card.large {
@@ -256,11 +256,14 @@
 
         .bento-card h3 {
             font-family: var(--font-head);
-            font-size: 2.5rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
             color: var(--text);
             margin-bottom: 1rem;
             text-transform: uppercase;
             z-index: 2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
 
         .bento-card p {
@@ -277,7 +280,7 @@
             font-family: var(--font-head);
             font-size: 8rem;
             font-weight: 700;
-            color: rgba(204, 255, 0, 0.3);
+            color: rgba(0, 102, 204, 0.3);
             line-height: 1;
             z-index: 1;
             will-change: auto;
@@ -286,6 +289,7 @@
         /* ========== CATÁLOGO INTERACTIVO ========== */
         .gallery-section {
             padding: 5vw;
+            position: relative;
         }
 
         .gallery-item {
@@ -309,12 +313,13 @@
 
         .gallery-item h4 {
             font-family: var(--font-head);
-            font-size: clamp(3rem, 6vw, 6rem);
+            font-size: clamp(1.5rem, 5vw, 6rem);
             font-weight: 600;
             text-transform: uppercase;
             margin: 0;
             word-wrap: break-word;
             overflow-wrap: break-word;
+            hyphens: auto;
         }
 
         .gallery-item span {
@@ -435,7 +440,7 @@
         .btn-ver-fotos {
             padding: 0.75rem 1.5rem;
             background: transparent;
-            border: 1px solid rgba(204, 255, 0, 0.5);
+            border: 1px solid rgba(0, 102, 204, 0.5);
             color: var(--accent);
             font-family: var(--font-head);
             font-size: 0.9rem;
@@ -466,6 +471,7 @@
             align-items: center;
             justify-content: center;
             backdrop-filter: blur(5px);
+            cursor: auto;
         }
 
         .modal.active {
@@ -526,7 +532,7 @@
         }
 
         .carousel-btn {
-            background: rgba(204, 255, 0, 0.2);
+            background: rgba(0, 102, 204, 0.2);
             border: 1px solid var(--accent);
             color: var(--accent);
             width: 50px;
@@ -624,7 +630,7 @@
             <div class="bento-card gsap-card hover-target">
                 <div class="card-number">02</div>
                 <h3>Visibilidad Duradera</h3>
-                <p>Nuestras figuras en tamaño retail incorporan una peana personalizada con la marca Moeve,
+                <p>Nuestras figuras en tamaño retail pueden incorporar una peana personalizada con la marca Moeve,
                     transformando la venta de impulso en una publicidad prolongada en el hogar de cada aficionado.</p>
             </div>
             <div class="bento-card gsap-card hover-target">
@@ -648,22 +654,22 @@
         <div class="gallery-item hover-target">
             <div>
                 <h4>LuckyDoll Tamaño Real</h4>
-                <span>Excelente para función de Photocall Permanente</span>
+                <span>Tanto de jugadores como de mascotas</span>
             </div>
             <button class="btn-ver-fotos" onclick="openGalleryModal(0)">Ver Fotos</button>
         </div>
         <div class="gallery-item hover-target">
             <div>
-                <h4>LuckyDoll de mascotas</h4>
-                <span>También a tamaño real o de retail</span>
+                <h4>LuckyDoll de retail</h4>
+                <span>Pueden llevar en su base una peana con la marca de Moeve para una publicidad duradera en el
+                    tiempo</span>
             </div>
             <button class="btn-ver-fotos" onclick="openGalleryModal(1)">Ver Fotos</button>
         </div>
         <div class="gallery-item hover-target">
             <div>
-                <h4>LuckyDoll de retail</h4>
-                <span>Llevarán en su base una peana con la marca de Moeve para una publicidad duradera en el
-                    tiempo</span>
+                <h4>LuckyDoll de 18cm</h4>
+                <span>Perfecto para vender en tienda como producto de retail y promociones</span>
             </div>
             <button class="btn-ver-fotos" onclick="openGalleryModal(2)">Ver Fotos</button>
         </div>
@@ -696,12 +702,16 @@
                 <img src="./assets/real/Real01.png" class="carousel-image active" alt="Real 1">
                 <img src="./assets/real/Real02.png" class="carousel-image" alt="Real 2">
                 <img src="./assets/real/Real03.png" class="carousel-image" alt="Real 3">
+                <img src="./assets/real/Real04.png" class="carousel-image" alt="Real 4">
+                <img src="./assets/real/Real05.png" class="carousel-image" alt="Real 5">
+                <img src="./assets/real/Real06.png" class="carousel-image" alt="Real 6">
+                <img src="./assets/real/Real07.png" class="carousel-image" alt="Real 7">
                 <div class="carousel-nav">
                     <button class="carousel-btn" onclick="prevImage(0)">❮</button>
                     <button class="carousel-btn" onclick="nextImage(0)">❯</button>
                 </div>
                 <div class="carousel-counter">
-                    <span id="counter-0">1</span> / <span id="total-0">3</span>
+                    <span id="counter-0">1</span> / <span id="total-0">7</span>
                 </div>
             </div>
         </div>
@@ -712,16 +722,16 @@
         <div class="modal-content">
             <button class="modal-close" onclick="closeGalleryModal(1)">×</button>
             <div class="carousel-container">
-                <img src="./assets/mascota/Masc01.png" class="carousel-image active" alt="Mascota 1">
-                <img src="./assets/mascota/Masc02.png" class="carousel-image" alt="Mascota 2">
-                <img src="./assets/mascota/Masc03.png" class="carousel-image" alt="Mascota 3">
-                <img src="./assets/mascota/Masc04.png" class="carousel-image" alt="Mascota 4">
+                <img src="./assets/retail/Retail01.png" class="carousel-image active" alt="Retail 1">
+                <img src="./assets/retail/Retail02.png" class="carousel-image" alt="Retail 2">
+                <img src="./assets/retail/Retail03.png" class="carousel-image" alt="Retail 3">
+                <img src="./assets/retail/Retail04.png" class="carousel-image" alt="Retail 4">
                 <div class="carousel-nav">
                     <button class="carousel-btn" onclick="prevImage(1)">❮</button>
                     <button class="carousel-btn" onclick="nextImage(1)">❯</button>
                 </div>
                 <div class="carousel-counter">
-                    <span id="counter-1">1</span> / <span id="total-1">3</span>
+                    <span id="counter-1">1</span> / <span id="total-1">4</span>
                 </div>
             </div>
         </div>
@@ -732,15 +742,18 @@
         <div class="modal-content">
             <button class="modal-close" onclick="closeGalleryModal(2)">×</button>
             <div class="carousel-container">
-                <img src="./assets/retail/Retail01.avif" class="carousel-image active" alt="Retail 1">
-                <img src="./assets/retail/Retail02.avif" class="carousel-image" alt="Retail 2">
-                <img src="./assets/retail/Retail03.avif" class="carousel-image" alt="Retail 3">
+                <img src="./assets/18cm/Pic01.avif" class="carousel-image active" alt="18cm 1">
+                <img src="./assets/18cm/Pic02.avif" class="carousel-image" alt="18cm 2">
+                <img src="./assets/18cm/Pic03.avif" class="carousel-image" alt="18cm 3">
+                <img src="./assets/18cm/Pic04.png" class="carousel-image" alt="18cm 4">
+                <img src="./assets/18cm/Pic05.avif" class="carousel-image" alt="18cm 5">
+                <img src="./assets/18cm/Pic06.png" class="carousel-image" alt="18cm 6">
                 <div class="carousel-nav">
                     <button class="carousel-btn" onclick="prevImage(2)">❮</button>
                     <button class="carousel-btn" onclick="nextImage(2)">❯</button>
                 </div>
                 <div class="carousel-counter">
-                    <span id="counter-2">1</span> / <span id="total-2">3</span>
+                    <span id="counter-2">1</span> / <span id="total-2">6</span>
                 </div>
             </div>
         </div>
@@ -763,7 +776,7 @@
                     <button class="carousel-btn" onclick="nextImage(3)">❯</button>
                 </div>
                 <div class="carousel-counter">
-                    <span id="counter-3">1</span> / <span id="total-3">3</span>
+                    <span id="counter-3">1</span> / <span id="total-3">7</span>
                 </div>
             </div>
         </div>
@@ -837,10 +850,10 @@
         // ========== FUNCIONES PARA GALERÍA MODAL ==========
         // Estado de carruseles
         const carouselState = {
-            0: { current: 0, total: 3 },
-            1: { current: 0, total: 3 },
-            2: { current: 0, total: 3 },
-            3: { current: 0, total: 3 }
+            0: { current: 0, total: 7 },
+            1: { current: 0, total: 4 },
+            2: { current: 0, total: 6 },
+            3: { current: 0, total: 7 }
         };
 
         function openGalleryModal(galleryId) {
