@@ -405,6 +405,13 @@
             }
         }
 
+        /* Ocultar card-number en pantallas laptop donde corta el h3 */
+        @media (min-width: 1000px) and (max-width: 1400px) {
+            .card-number {
+                display: none;
+            }
+        }
+
         @media (max-width: 768px) {
             nav {
                 padding: 1.5rem;
