@@ -177,6 +177,13 @@
             display: block;
         }
 
+        /* Ajuste específico para MERCHANDREAM en móvil */
+        @media (max-width: 480px) {
+            .hero h1 .filled {
+                font-size: 0.7em;
+            }
+        }
+
         .hero p {
             margin-top: 2rem;
             font-size: 1.2rem;
@@ -264,6 +271,7 @@
             word-wrap: break-word;
             overflow-wrap: break-word;
             hyphens: auto;
+            line-height: 1.1;
         }
 
         .bento-card p {
@@ -278,7 +286,7 @@
             top: 20px;
             right: 30px;
             font-family: var(--font-head);
-            font-size: 8rem;
+            font-size: clamp(3rem, 8vw, 8rem);
             font-weight: 700;
             color: rgba(0, 102, 204, 0.3);
             line-height: 1;
